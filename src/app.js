@@ -423,7 +423,7 @@
   });
 
   /* ---------- toasts ---------- */
-  function toast(msg, kind = 'info') {
+  function toast(msg, kind = 'info') { if (tour) return;
     const log = $('log'); const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = msg; log.prepend(d);
     while (log.children.length > 3) log.lastChild.remove();
     setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 700); }, 9000);
@@ -578,7 +578,7 @@
       [71.5, () => stopTour(true)],
     ];
   }
-  function startTour() { tour = tourScript(); tourT = 0; tour.i = 0; document.body.classList.add('touring'); syncBar(); }
+  function startTour() { $('log').replaceChildren(); tour = tourScript(); tourT = 0; tour.i = 0; document.body.classList.add('touring'); syncBar(); }
   function stopTour(done) { tour = null; say(''); document.body.classList.remove('touring'); syncBar(); if (!done) toast('Tour stopped. Press Tour to watch it again.', 'info'); }
   function runTour(dt) { if (!tour) return; tourT += dt; while (tour && tour.i < tour.length && tour[tour.i][0] <= tourT) tour[tour.i++][1](); }
   $('b-tour').onclick = () => (tour ? stopTour() : startTour());
