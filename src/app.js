@@ -10,6 +10,8 @@
   const canvas = renderer.domElement;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(38, 1, 0.05, 300);
+  const rig = new T.Group(); rig.add(camera); scene.add(rig);   // identity on desktop; moved by VR locomotion
+  renderer.xr.enabled = true;
   const W = Y.buildWorld(scene, renderer);
   const model = new Y.Model();
   let S = model.solve();
@@ -83,8 +85,8 @@
   const ray = new T.Raycaster(), ndc = new T.Vector2(), plane = new T.Plane(new T.Vector3(0, 1, 0), 0);
   function setNdc(e) { const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
   const visibleUp = (o) => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
-  function pick(e, withCables = true) {
-    setNdc(e);
+  function pick(e, withCables = true) { setNdc(e); return pickHits(withCables); }
+  function pickHits(withCables = true) {
     const objs = [...Object.values(units).filter((u) => u.root.visible).map((u) => u.root), ...W.houses.map((h) => h.g), W.shop.g];
     if (withCables) objs.push(cab.group);
     const hits = ray.intersectObjects(objs, true);
@@ -596,11 +598,13 @@
     const rdt = REC ? dt : Math.min(1, raw);
     runTour(rdt);
     const glow = applyNight(rdt);
-    const sheet = innerWidth <= 760 && !panel.hidden ? 0.24 : 0;
+    const xr = renderer.xr.isPresenting;
+    const sheet = !xr && innerWidth <= 760 && !panel.hidden ? 0.24 : 0;
     if (sheet !== viewOff) { viewOff = sheet; if (sheet) camera.setViewOffset(innerWidth, innerHeight, 0, innerHeight * sheet, innerWidth, innerHeight); else camera.clearViewOffset(); }
     const k = 1 - Math.exp(-dt * 6);
     cam.tgt.lerp(goal.tgt, k); cam.r += (goal.r - cam.r) * k; cam.th += (goal.th - cam.th) * k; cam.ph += (goal.ph - cam.ph) * k;
-    applyCam();
+    if (!xr) applyCam();
+    if (window.yardVR) window.yardVR.tick(dt, t);
     for (const u of Object.values(units)) { u.root.rotation.y += (u.rotGoal - u.root.rotation.y) * Math.min(1, dt * 8); u.update(dt); }
     if (sel) { ring.position.x = sel.root.position.x; ring.position.z = sel.root.position.z; ring.material.opacity = 0.6 + 0.3 * Math.sin(t * 4); }
     if (model.tick(Math.min(0.5, raw))) { const l = model.log[model.log.length - 1]; toast(l.msg, l.kind); buildActions(); }
@@ -610,14 +614,13 @@
     cab.update(dt, (c) => c.fn(), trace, fset);
     applyVisuals(t, glow);
     renderer.render(scene, camera);
-    drawLabels(); drawTags();
+    if (xr) { pool.forEach((e) => (e.style.display = 'none')); tags.forEach((g) => (g.el.style.display = 'none')); } else { drawLabels(); drawTags(); }
     readT += dt; if (readT > 0.25) { readT = 0; updateReadouts(); }
     frames++; fpsT += dt; if (fpsT > 1) { fps = frames / fpsT; frames = 0; fpsT = 0; }
-    if (!REC) requestAnimationFrame(frame);
   }
   setUnder(true); syncBar();
   applyCam();
-  if (!REC) requestAnimationFrame(frame);
+  if (!REC) renderer.setAnimationLoop(frame);   // setAnimationLoop keeps running inside a WebXR session
   if (/[?&]night\b/.test(location.search)) setNight(true);
   if (/[?&]tour\b/.test(location.search)) setTimeout(startTour, REC ? 0 : 1200);
   if (!REC) setTimeout(() => toast('Welcome to the yard. Press Tour for a one-minute guided look, or tap any box to open it up. Drag a box to move it; the cables follow.', 'info'), 600);
@@ -639,5 +642,10 @@
     showCard: (uid, pid) => showCard(units[uid].byId[pid], true),
     setNight, setView, startTour, stopTour, tour: () => (tour ? { t: tourT, i: tour.i, n: tour.length } : null), night: () => nightT,
     rec: (dt) => { recDt = dt; frame(); },
+    // VR front-end hooks (src/vr.js)
+    rig, sel: () => sel, stepIndex: () => step, closeCard, click: (h) => click(h),
+    pickRay: (o, d, withCables = true) => { ray.set(o, d); return pickHits(withCables); },
+    card: () => ($('card').hidden ? null : { unit: $('card-u').textContent, title: $('card-t').textContent, text: $('card-d').textContent }),
+    moveUnit: (u, x, z) => moveUnit(u, x, z), UNIT_SHORT, toast,
   };
 })();
