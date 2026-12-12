@@ -45,7 +45,16 @@ Everything electrical comes from `src/model.js`:
 - `test/yard.mjs`: 31 headless checks (desktop and a phone-sized touch screen). Run it with `node test/yard.mjs` (set PW to your playwright-core path if it is not installed locally).
 - `test/render-tour.mjs`: records the guided tour frame by frame into `video/`.
 
+## VR (added 2026-12-12)
+**Enter VR** appears in the bar on a headset browser (Quest). You stand at the south edge of the yard at real scale.
+- Right hand: point and pull the **trigger** to pick a box, then again for a part card, or to press a wrist-panel button. **Squeeze the grip** on a box to slide it; the cables follow and it still won't overlap. **A** = next step, **B** = explode, **stick** = snap turn 30°.
+- Left hand: a **wrist panel** shows the box, the current step, the part card and buttons (step back and forward, open, x-ray, explode, close; with nothing picked: night, trace power, reset). **Stick** = walk.
+- `src/vr.js` drives the same `window.yard` API. `test/vr.mjs` runs 16 checks through `window.yardVR.sim` with a fake headset. **Not yet tried on a real headset.**
+
+## Real-world photos
+The 3Ø, 1Ø and pedestal panels show a credited public photo (Wikimedia Commons, CC BY / CC BY-SA; see `photos/CREDITS.json`). The switchgear has none yet: Commons had no usable pad-mounted switchgear photo.
+
 ## Next
-- **VR (Quest):** WebXR grab to move, controller rays for parts, explode on the trigger. The same Unit/Part model works unchanged.
+- **Real headset pass:** comfort, frame rate (shadows may need to drop on Quest), panel angle.
 - **Swap in real equipment:** real photos and specs, or glTF models from Blender. Each `build*` function can load a model and map its nodes to parts.
 - **Link from Grid Ops:** the Haboob film already opens a recloser cutaway. A transformer or switchgear chip could open this yard with `?unit=tx3`.

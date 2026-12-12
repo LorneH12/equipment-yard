@@ -25,6 +25,12 @@
     u.root.position.set(START[id][0], 0, START[id][1]); u.root.rotation.y = START[id][2]; u.rotGoal = START[id][2];
     scene.add(u.root);
   }
+  // Real-world examples (public photos, credited). The yard's boxes are generic; these show what the real thing looks like.
+  const PHOTOS = {
+    tx3: { src: 'photos/tx3-real.jpg', alt: 'A green two-door pad-mounted transformer on a concrete pad beside a lawn', cap: 'Real-world example: a pad-mount with two doors side by side, like the cabinet on this yard\'s three-phase unit.', author: 'Simon-says-elkay', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Pad-mounted_Transformer_Photo_2024.jpg' },
+    tx1: { src: 'photos/tx1-real.jpg', alt: 'A small green single-phase minipad transformer with a clamshell hood on gravel', cap: 'Real-world example: a single-phase "minipad" with a one-piece clamshell hood.', author: 'Buidhe', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:PSE_minipad_transformer_in_Redondo_WA.jpg' },
+    ped: { src: 'photos/tx-real-2.jpg', alt: 'A pad-mounted transformer in snow, with a small green dome-shaped utility access cover to its left', cap: 'Real-world example: a pad-mount transformer (right) beside a low green utility access cover over underground connections (left), the same family of low ground-level boxes as this pedestal.', author: 'Tessa Bury', lic: 'CC BY 4.0', page: 'https://commons.wikimedia.org/wiki/File:Pad-mounted_electrical_transformer_and_utility_access_cover.jpg' },
+  };
   const UNIT_SHORT = { swgr: 'Switchgear', tx3: '3Ø transformer', tx1: '1Ø transformer', ped: 'Pedestal' };
 
   /* ---------- cables ---------- */
@@ -249,6 +255,9 @@
     panel.hidden = false;
     $('p-kind').textContent = UNIT_SHORT[id];
     $('p-name').textContent = u.name; $('p-blurb').textContent = u.blurb;
+    const ph = PHOTOS[id], fig = $('p-photo');
+    fig.hidden = !ph;
+    if (ph) { fig.querySelector('img').src = ph.src; fig.querySelector('img').alt = ph.alt; fig.querySelector('figcaption').innerHTML = `${ph.cap} Photo: <a href="${ph.page}" target="_blank" rel="noopener">${ph.author}</a>, ${ph.lic}, via Wikimedia Commons.`; }
     const parts = $('parts'); parts.innerHTML = '';
     for (const p of u.parts) { const b = document.createElement('button'); b.textContent = p.name; b.dataset.id = p.id; b.onclick = () => showCard(p, true); parts.appendChild(b); }
     const dots = $('step-dots'); dots.innerHTML = '';

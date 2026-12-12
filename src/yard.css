@@ -139,3 +139,7 @@ body.touring #list, body.touring #card, body.touring .hint { opacity: .25; }
 }
 @media (max-width: 760px) { body.touring #panel { display: none; } }
 .chip.vr i { background: #7cc7f0; box-shadow: 0 0 8px #7cc7f0; }
+.photo { margin: 8px 0 10px; }
+.photo img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+.photo figcaption { font-size: 11px; line-height: 1.35; opacity: .75; margin-top: 4px; }
+.photo figcaption a { color: inherit; }
