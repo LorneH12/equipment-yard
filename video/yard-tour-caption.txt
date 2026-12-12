@@ -1,0 +1,5 @@
+What's actually inside the green boxes on your street?
+
+A one-minute tour of a 3D equipment yard: pad-mounted switchgear, a three-phase and a single-phase transformer, and a secondary pedestal. Open the doors, x-ray the tank, explode every part, trace the power from the feeder to the houses, and switch to night to see who has power.
+
+Generic equipment with illustrative values, built in code. Try it yourself on your phone: the link opens the live model.

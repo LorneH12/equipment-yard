@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Equipment Yard 3D: distribution boxes inside out</title>
+<link rel="stylesheet" href="src/yard.css">
+</head>
+<body>
+<div id="view" aria-label="3D equipment yard"></div>
+<svg id="leaders" aria-hidden="true"></svg>
+<div id="tags"></div>
+<div id="labels"></div>
+<div id="tip" hidden></div>
+
+<header class="bar">
+  <div class="title"><b>Equipment Yard</b><span>Distribution boxes, inside out</span></div>
+  <div class="bar-ctl">
+    <button id="b-feeder" class="chip on" title="Substation breaker for the feeder (fictional UN-21)"><i></i>Feeder <b>ON</b></button>
+    <label class="load" title="Customer load: night → summer peak"><span>Load</span><input id="load" type="range" min="0.3" max="3" step="0.05" value="1"><b id="load-v">Typical</b></label>
+    <button id="b-under" class="chip on" title="See the cables under the ground (U)"><i></i>Underground</button>
+    <button id="b-trace" class="chip" title="Trace the power flow (T)"><i></i>Trace power</button>
+    <button id="b-labels" class="chip on" title="Part labels (L)"><i></i>Labels</button>
+    <button id="b-night" class="chip" title="Day / night (N)"><i></i>Night</button>
+    <button id="b-tour" class="chip tour" title="Guided 1-minute tour (G)"><i></i>Tour</button>
+    <button id="b-reset" class="chip plain" title="Put every box back and clear faults">Reset yard</button>
+  </div>
+</header>
+<div id="views" aria-label="Camera views"><span>View</span><button data-v="yard">Yard</button><button data-v="top">Top</button><button data-v="under">Cables</button><button data-v="street">Street</button></div>
+<div id="cap" hidden></div>
+<div class="draft">DRAFT for subject-matter review: generic equipment with illustrative values, not any utility's drawings or procedures. Names are fictional.</div>
+
+<nav id="list" aria-label="Equipment"></nav>
+
+<aside id="panel" hidden>
+  <div class="p-head"><div><small id="p-kind"></small><h2 id="p-name"></h2></div><button id="p-close" class="x" aria-label="Close">×</button></div>
+  <p id="p-blurb" class="blurb"></p>
+  <div class="tools">
+    <button data-k="open" title="O">Open</button>
+    <button data-k="xray" title="X">X-ray</button>
+    <button data-k="iso" title="I">Isolate</button>
+    <button data-k="rot" title="R">Rotate 90°</button>
+    <button data-k="focus" title="F">Focus</button>
+  </div>
+  <label class="explode"><span>Explode</span><input id="exp" type="range" min="0" max="1" step="0.01" value="0"><b id="exp-v">0 %</b></label>
+  <section class="how">
+    <div class="how-h"><b>How it works</b><span id="step-n"></span></div>
+    <h3 id="step-t"></h3>
+    <p id="step-x"></p>
+    <div class="how-nav"><button id="step-prev">‹ Back</button><div id="step-dots"></div><button id="step-next" class="primary">Next ›</button></div>
+  </section>
+  <section class="read"><div class="sec-h">Live readings</div><div id="readouts"></div></section>
+  <section class="act"><div class="sec-h">Try it</div><div id="actions"></div></section>
+  <section class="parts"><div class="sec-h">Parts <small>(click one)</small></div><div id="parts"></div></section>
+</aside>
+
+<div id="card" hidden><button class="x" id="card-x" aria-label="Close">×</button><small id="card-u"></small><h3 id="card-t"></h3><p id="card-d"></p></div>
+<div id="log" aria-live="polite"></div>
+<footer class="hint"><span class="desk">Drag a box to move it · drag the ground to orbit · right-drag to pan · wheel to zoom · double-click to focus · keys: O open · E explode · X x-ray · R rotate · H next step · N night · G tour</span><span class="touch">Tap a box · drag a box to move it · drag the ground to orbit · pinch to zoom · two fingers to pan</span></footer>
+
+<script src="vendor/three.global.js"></script>
+<script src="src/kit.js"></script>
+<script src="src/units.js"></script>
+<script src="src/model.js"></script>
+<script src="src/world.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>

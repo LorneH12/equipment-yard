@@ -1,0 +1,5 @@
+shots/
+reference/
+video/frames/
+video/*.log
+video/*-silent.mp4
