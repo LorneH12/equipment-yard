@@ -5,7 +5,7 @@ import path from 'path';
 import fs from 'fs';
 import { execFileSync } from 'child_process';
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW || 'C:/Users/lorne/lemo-opuscar/node_modules/playwright-core');
+const { chromium } = require(process.env.PW || 'playwright-core');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const FPS = 25, SECONDS = +(process.env.SECONDS || 72), W = 1280, H = 720;
 const out = path.join(root, 'video'), fr = path.join(out, 'frames');

@@ -12,7 +12,7 @@ A proof of concept: a small underground distribution yard in the browser. Learne
 
 **New:** a one-minute guided **Tour**, a **Night** switch (lit windows show who has power), camera **views** (Yard, Top, Cables, Street), and a phone layout with pinch-to-zoom and two-finger pan.
 
-Open `yard.html` straight from disk. It needs no install and works offline: three.js r170 is vendored as a global, the same vetted copy as srp-grid-ops.
+Open `yard.html` straight from disk. It needs no install and works offline: three.js r170 is vendored as a global.
 
 ## The equipment (generic, illustrative; SME review pending)
 Built to public standards and typical catalog sizes:
@@ -42,7 +42,7 @@ Everything electrical comes from `src/model.js`:
 - `src/model.js`: what is energized, the numbers, and faults and protection. Pure; it loads in node.
 - `src/world.js`: sky, light, see-through ground, houses, shop, markers, and cables (rounded L-routes in the trench).
 - `src/app.js`: orbit camera, dragging, picking, the panel, labels with leaders, tags, toasts, and the `window.yard` API.
-- `test/yard.mjs`: 31 headless checks (desktop and a phone-sized touch screen). Run it with `node test/yard.mjs`.
+- `test/yard.mjs`: 31 headless checks (desktop and a phone-sized touch screen). Run it with `node test/yard.mjs` (set PW to your playwright-core path if it is not installed locally).
 - `test/render-tour.mjs`: records the guided tour frame by frame into `video/`.
 
 ## Next

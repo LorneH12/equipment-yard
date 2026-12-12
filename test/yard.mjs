@@ -3,7 +3,7 @@
 import { createRequire } from 'module';
 import path from 'path';
 const require = createRequire(import.meta.url);
-const { chromium } = require(process.env.PW || 'C:/Users/lorne/lemo-opuscar/node_modules/playwright-core');
+const { chromium } = require(process.env.PW || 'playwright-core');
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), '..');
 const url = 'file:///' + root.split(path.sep).join('/') + '/yard.html';
 const shot = (n) => root + '/shots/' + n + '.png';
